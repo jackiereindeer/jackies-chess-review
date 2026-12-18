@@ -57,6 +57,17 @@ export function ImportScreen({ onAnalyze, error }: Props) {
           </div>
         </div>
       </main>
+      {/* The GPL license asks for an easy way to get the source code. */}
+      <footer className="relative pb-4 text-center text-sm">
+        <a
+          href="https://github.com/jackiereindeer/jackies-chess-review"
+          target="_blank"
+          rel="noreferrer"
+          className="text-slate-300 underline hover:text-white"
+        >
+          Source code (GPL-3.0)
+        </a>
+      </footer>
       <Stripe />
     </div>
   )
