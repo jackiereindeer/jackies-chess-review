@@ -1,0 +1,41 @@
+{
+  "name": "jackies-chess-review",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.18 <25"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-engine.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/compress.mjs",
+    "start": "node server/start.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\" \"server/**/*.test.ts\" \"extension/**/*.test.js\""
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "kokoro-js": "^1.2.1",
+    "react": "^19.3.1",
+    "react-chessboard": "^5.12.4",
+    "react-dom": "^19.3.1",
+    "stockfish": "^19.0.2"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "tar": "^8.1.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

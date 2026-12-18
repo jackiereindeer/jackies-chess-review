@@ -1,0 +1,282 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-950 text-slate-200 antialiased;
+}
+
+/* Intro screen decorations. */
+.drift {
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+/* "translate" leaves each shape's own rotation alone. */
+@keyframes drift {
+  to {
+    translate: 0 -18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+}
+
+/* Review page: a night sky seen from a nightclub. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 112%, rgb(255 45 149 / 0.32), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgb(34 227 255 / 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 15%, rgb(139 92 255 / 0.28), transparent 70%),
+    #07051a;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+/* The soft cloud of the Milky Way. "to bottom right" puts its middle on the
+   line from the bottom left corner to the top right, where the extra stars are. */
+.milky-way {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent 36%,
+    rgb(139 92 255 / 0.1) 44%,
+    rgb(190 205 255 / 0.13) 50%,
+    rgb(255 45 149 / 0.07) 56%,
+    transparent 64%
+  );
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+  }
+}
+
+/* Planets: small shaded balls. The dark inset shadow is each one's night side. */
+.planet {
+  position: absolute;
+  translate: -50% -50%;
+  opacity: 0.7; /* kept in the background: noticeable, not in the way */
+  border-radius: 50%;
+  box-shadow:
+    inset -3px -2px 4px rgb(0 0 0 / 0.65),
+    0 0 6px var(--glow);
+  background: var(--face);
+}
+
+.earth {
+  --glow: rgb(90 170 255 / 0.7);
+  --face:
+    radial-gradient(circle at 35% 40%, #4fa06a 0 18%, transparent 24%),
+    radial-gradient(circle at 68% 68%, #4fa06a 0 12%, transparent 18%),
+    radial-gradient(circle at 55% 12%, #eef6ff 0 10%, transparent 20%), #2f6fd0;
+}
+
+.mercury {
+  --glow: rgb(190 180 170 / 0.4);
+  --face: radial-gradient(circle at 60% 35%, #8d857d 0 14%, transparent 18%), #b4aca2;
+}
+
+.venus {
+  --glow: rgb(255 214 140 / 0.6);
+  --face: linear-gradient(160deg, #fff0c9, #e0b36a 55%, #f3d79c);
+}
+
+.mars {
+  --glow: rgb(255 120 80 / 0.5);
+  --face: radial-gradient(circle at 40% 55%, #8f3b22 0 18%, transparent 26%), #d0603a;
+}
+
+.jupiter {
+  --glow: rgb(255 210 170 / 0.4);
+  --face:
+    radial-gradient(ellipse 22% 13% at 64% 66%, #b5523a 60%, transparent 100%),
+    repeating-linear-gradient(#e9d5b7 0 4px, #c0895f 4px 7px, #dcc09b 7px 10px);
+}
+
+.saturn {
+  --glow: rgb(240 215 150 / 0.4);
+  --face: repeating-linear-gradient(-18deg, #ecd9a4 0 4px, #c9ab72 4px 7px);
+}
+
+/* The ring: a flattened, tilted outline around the ball. */
+.saturn::after {
+  content: '';
+  position: absolute;
+  inset: 32% -45%;
+  border: 2px solid rgb(235 215 170 / 0.85);
+  border-radius: 50%;
+  rotate: -18deg;
+  clip-path: polygon(0 0, 8% 0, 20% 50%, 80% 50%, 92% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.uranus {
+  --glow: rgb(150 240 240 / 0.5);
+  --face: linear-gradient(150deg, #cdf6f4, #6fc9d0);
+}
+
+.neptune {
+  --glow: rgb(100 130 255 / 0.6);
+  --face: radial-gradient(ellipse 30% 14% at 40% 45%, #27409c 50%, transparent 100%), #4a6fe0;
+}
+
+/* Spotlights hanging from the top corners, slowly swaying. */
+.beam {
+  position: absolute;
+  top: -5vh;
+  width: 16vw;
+  height: 120vh;
+  transform-origin: top center;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  animation: sway 20s ease-in-out infinite alternate;
+}
+
+.beam-left {
+  left: -4vw;
+  --from: -22deg;
+  --to: -34deg;
+  background: linear-gradient(rgb(34 227 255 / 0.07), transparent 70%);
+}
+
+.beam-right {
+  right: -4vw;
+  --from: 22deg;
+  --to: 34deg;
+  background: linear-gradient(rgb(255 45 149 / 0.07), transparent 70%);
+  animation-delay: -6s;
+}
+
+@keyframes sway {
+  from {
+    rotate: var(--from);
+  }
+  to {
+    rotate: var(--to);
+  }
+}
+
+.comet {
+  position: absolute;
+  top: 8%;
+  left: 100%;
+  width: 140px;
+  height: 2px;
+  rotate: -24deg;
+  background: linear-gradient(90deg, white, transparent);
+  animation: comet 13s linear 2s infinite;
+}
+
+@keyframes comet {
+  0% {
+    translate: 0 0;
+  }
+  12%,
+  100% {
+    translate: -130vw 58vw;
+  }
+}
+
+/* Frosted-glass panels with a neon rim. */
+.panel {
+  border: 1px solid rgb(139 92 255 / 0.35);
+  border-radius: 1rem;
+  background: rgb(17 11 46 / 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 24px rgb(139 92 255 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.neon-button {
+  border: 1px solid rgb(34 227 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(17 11 46 / 0.8);
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.neon-button:hover:not(:disabled) {
+  border-color: #ff2d95;
+  box-shadow: 0 0 14px rgb(255 45 149 / 0.7);
+}
+
+.neon-sign {
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0 0 6px #ff2d95,
+    0 0 18px #ff2d95,
+    0 0 36px #8b5cff;
+}
+
+/* The light around the board. --mood is the colour of the current move's label.
+   Only box-shadow is used: a filter or transform here would offset dragged pieces. */
+.stage {
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px var(--mood),
+    0 0 28px 2px var(--mood),
+    0 0 90px color-mix(in srgb, var(--mood) 55%, transparent);
+  transition: box-shadow 0.4s;
+}
+
+/* One soft burst for a brilliant move or a blunder. */
+.burst {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  animation: burst 1.1s ease-out forwards;
+}
+
+@keyframes burst {
+  from {
+    box-shadow: 0 0 0 0 var(--mood);
+  }
+  to {
+    box-shadow: 0 0 40px 34px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle,
+  .beam,
+  .burst {
+    animation: none;
+  }
+
+  .beam-left {
+    rotate: -26deg;
+  }
+
+  .beam-right {
+    rotate: 26deg;
+  }
+
+  .comet,
+  .burst {
+    display: none;
+  }
+}
