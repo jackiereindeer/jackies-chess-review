@@ -2,9 +2,9 @@
   "manifest_version": 3,
   "name": "Jackie's Chess Review",
   "description": "Adds a button that opens your finished game in Jackie's Chess Review.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icons": { "128": "icon.png" },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [{ "matches": ["https://www.chess.com/*"], "js": ["content.js"] }],
-  "host_permissions": ["http://localhost/*"]
+  "host_permissions": ["https://jackies-chess-review.onrender.com/*"]
 }
